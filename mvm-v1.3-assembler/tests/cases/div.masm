@@ -1,0 +1,13 @@
+push_int 20
+    push_int 6
+    div
+    println
+    push_int 0
+    push_int 5
+    sub
+    println
+    push_int 1000000
+    push_int 1000
+    div
+    println
+    halt

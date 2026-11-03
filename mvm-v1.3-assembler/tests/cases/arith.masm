@@ -1,0 +1,11 @@
+push_int 2
+    push_int 3
+    add
+
+    push_int 10
+    push_int 4
+    sub
+
+    mul
+    println
+    halt

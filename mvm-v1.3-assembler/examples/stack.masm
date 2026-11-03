@@ -1,0 +1,18 @@
+push_int 7
+    dup
+    mul
+    println
+
+    push_int 100
+    push_int 40
+    swap
+    sub
+    println
+
+    push_int 1
+    push_int 2
+    pop
+    println
+
+    nop
+    halt
