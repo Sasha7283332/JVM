@@ -1,0 +1,11 @@
+.local price
+.global total
+    push_long 9000000000
+    store price
+    load price
+    push_int 5
+    add
+    gstore total
+    gload total
+    println
+    halt
