@@ -1,0 +1,35 @@
+.global counter total
+.local i
+
+    push_int 0
+    gstore counter
+    push_int 0
+    gstore total
+    push_int 1
+    store i
+loop:
+    load i
+    push_int 3
+    le
+    jz done
+    gload counter
+    push_int 1
+    add
+    gstore counter
+    gload total
+    load i
+    push_int 10
+    mul
+    add
+    gstore total
+    load i
+    push_int 1
+    add
+    store i
+    jmp loop
+done:
+    gload counter
+    println
+    gload total
+    println
+    halt

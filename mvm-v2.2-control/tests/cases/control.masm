@@ -1,0 +1,47 @@
+.local i acc
+
+    push_int 1
+    store i
+    push_int 0
+    store acc
+loop:
+    load i
+    push_int 10
+    le
+    jz done
+    load i
+    push_int 2
+    mod
+    jnz skip
+    load acc
+    load i
+    add
+    store acc
+skip:
+    load i
+    push_int 1
+    add
+    store i
+    jmp loop
+done:
+    load acc
+    println
+    push_int 0
+    jz zero_is_false
+    push_int 1
+    println
+    jmp end
+zero_is_false:
+    push_int 0
+    println
+end:
+    push_nil
+    jz nil_is_false
+    push_int 1
+    println
+    jmp end2
+nil_is_false:
+    push_int 0
+    println
+end2:
+    halt

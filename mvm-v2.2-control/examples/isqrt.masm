@@ -1,0 +1,24 @@
+.local n r
+
+    read_int
+    store n
+    push_int 0
+    store r
+loop:
+    load r
+    push_int 1
+    add
+    dup
+    mul
+    load n
+    le
+    jz done
+    load r
+    push_int 1
+    add
+    store r
+    jmp loop
+done:
+    load r
+    println
+    halt
