@@ -1,0 +1,38 @@
+.local i acc
+
+    push_int 5
+    store i
+countdown:
+    load i
+    jz sum_start
+    load i
+    println
+    load i
+    push_int 1
+    sub
+    store i
+    jmp countdown
+
+sum_start:
+    push_int 0
+    store acc
+    push_int 5
+    store i
+sum_loop:
+    load i
+    push_int 0
+    le
+    jnz sum_done
+    load acc
+    load i
+    add
+    store acc
+    load i
+    push_int 1
+    sub
+    store i
+    jmp sum_loop
+sum_done:
+    load acc
+    println
+    halt

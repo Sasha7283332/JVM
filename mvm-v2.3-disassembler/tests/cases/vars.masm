@@ -1,0 +1,25 @@
+.local a b
+
+    push_int 11
+    store a
+    push_int 22
+    store b
+    load a
+    load b
+    add
+    println
+    load 0
+    load 1
+    swap
+    sub
+    println
+    push_int 7
+    dup
+    mul
+    println
+    push_int 1
+    push_int 2
+    pop
+    println
+    nop
+    halt
