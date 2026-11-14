@@ -1,0 +1,37 @@
+.entry main
+
+.global counter total
+
+.func bump(n)
+    gload counter
+    push_int 1
+    add
+    gstore counter
+    gload total
+    load n
+    add
+    gstore total
+    push_nil
+    ret
+.end
+
+.func main()
+    push_int 0
+    gstore counter
+    push_int 0
+    gstore total
+    push_int 10
+    call bump
+    pop
+    push_int 20
+    call bump
+    pop
+    push_int 30
+    call bump
+    pop
+    gload counter
+    println
+    gload total
+    println
+    halt
+.end

@@ -1,0 +1,127 @@
+#include <cstring>
+#include <iostream>
+#include <string>
+#include <vector>
+
+#include "assembler.h"
+#include "common.h"
+#include "disassembler.h"
+#include "loader.h"
+#include "program.h"
+#include "vm.h"
+
+namespace {
+
+void printUsage() {
+    std::cout <<
+        "ВМ: стековая виртуальная машина\n"
+        "\n"
+        "Использование:\n"
+        "  mvm asm     <файл.masm> [-o файл.mvb]   собрать ассемблер в байткод\n"
+        "  mvm disasm  <файл.mvb>                  показать байткод в читаемом виде\n"
+        "  mvm run     <файл.mvb>                  выполнить программу\n"
+        "\n"
+        "Примеры:\n"
+        "  mvm asm examples/fib.masm -o fib.mvb\n"
+        "  mvm run fib.mvb\n";
+}
+
+std::string replaceExtension(const std::string& path, const std::string& ext) {
+    const size_t dot = path.find_last_of('.');
+    const size_t slash = path.find_last_of("/\\");
+    if (dot == std::string::npos || (slash != std::string::npos && dot < slash)) {
+        return path + ext;
+    }
+    return path.substr(0, dot) + ext;
+}
+
+int cmdAsm(const std::vector<std::string>& args) {
+    if (args.empty()) {
+        std::cerr << "не указан входной файл\n";
+        return 2;
+    }
+    const std::string input = args[0];
+    std::string output = replaceExtension(input, ".mvb");
+
+    for (size_t i = 1; i < args.size(); i++) {
+        if (args[i] == "-o" && i + 1 < args.size()) {
+            output = args[++i];
+        } else {
+            std::cerr << "неизвестный ключ: " << args[i] << "\n";
+            return 2;
+        }
+    }
+
+    const std::string source = mvm::readFileText(input);
+    const mvm::Program program = mvm::assemble(source);
+
+    mvm::writeFileBytes(output, mvm::serializeProgram(program));
+
+    std::cerr << "готово: " << output << " (функций " << program.functions.size()
+              << ", констант " << program.constants.size() << ", глобальных "
+              << program.numGlobals << ")\n";
+    return 0;
+}
+
+int cmdDisasm(const std::vector<std::string>& args) {
+    if (args.empty()) {
+        std::cerr << "не указан входной файл\n";
+        return 2;
+    }
+    const mvm::Program program = mvm::loadProgramFromFile(args[0]);
+    mvm::disassembleProgram(program, std::cout);
+    return 0;
+}
+
+int cmdRun(const std::vector<std::string>& args) {
+    if (args.empty()) {
+        std::cerr << "не указан входной файл\n";
+        return 2;
+    }
+
+    for (size_t i = 1; i < args.size(); i++) {
+        std::cerr << "неизвестный ключ: " << args[i] << "\n";
+        return 2;
+    }
+
+    const mvm::VmOptions options;
+    const mvm::Program program = mvm::loadProgramFromFile(args[0]);
+    mvm::VM vm(program, options);
+    return vm.run();
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    std::vector<std::string> args(argv + 1, argv + argc);
+    if (args.empty() || args[0] == "-h" || args[0] == "--help" || args[0] == "help") {
+        printUsage();
+        return args.empty() ? 2 : 0;
+    }
+
+    const std::string command = args[0];
+    const std::vector<std::string> rest(args.begin() + 1, args.end());
+
+    try {
+        if (command == "run") return cmdRun(rest);
+        if (command == "asm") return cmdAsm(rest);
+        if (command == "disasm") return cmdDisasm(rest);
+
+        std::cerr << "неизвестная команда: " << command << "\n\n";
+        printUsage();
+        return 2;
+    } catch (const mvm::SourceError& e) {
+        std::cerr << "ошибка в исходном тексте, " << e.what() << "\n";
+        return 1;
+    } catch (const mvm::LoadError& e) {
+        std::cerr << "ошибка загрузки программы: " << e.what() << "\n";
+        return 1;
+    } catch (const mvm::VmError& e) {
+        std::cout.flush();
+        std::cerr << "ошибка исполнения: " << e.what() << "\n";
+        return 1;
+    } catch (const std::exception& e) {
+        std::cerr << "внутренняя ошибка: " << e.what() << "\n";
+        return 70;
+    }
+}

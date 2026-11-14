@@ -1,0 +1,63 @@
+#pragma once
+
+#include <cstdint>
+#include <iosfwd>
+#include <string>
+#include <vector>
+
+#include "opcodes.h"
+#include "program.h"
+#include "value.h"
+
+namespace mvm {
+
+struct VmOptions {
+    size_t maxFrames = 4096;
+    size_t maxStack = 1 << 20;
+};
+
+// Кадр хранит границы сегментов в общих стеках.
+struct Frame {
+    const Function* fn = nullptr;
+    size_t ip = 0;
+    size_t localsBase = 0;
+    size_t stackBase = 0;
+};
+
+class VM {
+public:
+    VM(const Program& program, const VmOptions& options);
+
+    int run();
+
+private:
+    [[noreturn]] void fail(const std::string& message) const;
+
+    uint8_t fetchByte(Frame& f);
+    uint16_t fetchU16(Frame& f);
+    int32_t fetchI32(Frame& f);
+
+    void push(const Value& v);
+    Value pop();
+    const Value& peek(size_t depth) const;
+
+    void pushFrame(uint16_t functionIndex);
+
+    int64_t expectInt(const Value& v, const char* what) const;
+
+    void doArith(Op op);
+    void doCompare(Op op);
+
+    std::string stackTrace() const;
+
+    const Program& program_;
+    VmOptions options_;
+
+    std::vector<Value> constants_;
+    std::vector<Value> globals_;
+    std::vector<Value> stack_;
+    std::vector<Value> locals_;
+    std::vector<Frame> frames_;
+};
+
+} // namespace mvm
