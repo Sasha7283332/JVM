@@ -1,0 +1,48 @@
+.entry main
+
+.func fact(n)
+    load n
+    push_int 1
+    le
+    jz step
+    push_int 1
+    ret
+step:
+    load n
+    load n
+    push_int 1
+    sub
+    call fact
+    mul
+    ret
+.end
+
+.func twice(x)
+    load x
+    push_int 2
+    mul
+    ret
+.end
+
+.func shout(text)
+    load text
+    push_str "!"
+    add
+    println
+    push_nil
+    ret
+.end
+
+.func main()
+    push_int 5
+    call fact
+    println
+    push_int 21
+    call twice
+    call twice
+    println
+    push_str "готово"
+    call shout
+    pop
+    halt
+.end
