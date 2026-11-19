@@ -1,0 +1,49 @@
+.entry main
+
+.func sum_to(n)
+    .local acc
+    push_int 0
+    store acc
+loop:
+    load n
+    push_int 0
+    le
+    jnz done
+    load acc
+    load n
+    add
+    store acc
+    load n
+    push_int 1
+    sub
+    store n
+    jmp loop
+done:
+    load acc
+    ret
+.end
+
+.func main()
+    .local i
+    push_int 5
+    store i
+countdown:
+    load i
+    jz after
+    push_str "осталось "
+    load i
+    add
+    println
+    load i
+    push_int 1
+    sub
+    store i
+    jmp countdown
+after:
+    push_str "сумма от 1 до 5 = "
+    push_int 5
+    call sum_to
+    add
+    println
+    halt
+.end

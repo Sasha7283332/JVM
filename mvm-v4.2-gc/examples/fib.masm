@@ -1,0 +1,48 @@
+.entry main
+
+.func fib(n)
+    load n
+    push_int 2
+    lt
+    jz recurse
+    load n
+    ret
+recurse:
+    load n
+    push_int 1
+    sub
+    call fib
+    load n
+    push_int 2
+    sub
+    call fib
+    add
+    ret
+.end
+
+.func main()
+    .local i
+    push_int 0
+    store i
+loop:
+    load i
+    push_int 15
+    lt
+    jz done
+    push_str "fib("
+    load i
+    add
+    push_str ") = "
+    add
+    load i
+    call fib
+    add
+    println
+    load i
+    push_int 1
+    add
+    store i
+    jmp loop
+done:
+    halt
+.end
