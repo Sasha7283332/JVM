@@ -1,0 +1,119 @@
+.entry main
+
+.func main()
+    .local a i j tmp m
+    push_int 5
+    newarr
+    store a
+
+    push_int 0
+    store i
+fill:
+    load i
+    load a
+    alen
+    lt
+    jz filled
+    load a
+    load i
+    push_int 5
+    load i
+    sub
+    store tmp
+    load tmp
+    load tmp
+    mul
+    astore
+    load i
+    push_int 1
+    add
+    store i
+    jmp fill
+filled:
+    load a
+    println
+
+    push_int 0
+    store i
+outer:
+    load i
+    load a
+    alen
+    lt
+    jz sorted
+    push_int 0
+    store j
+inner:
+    load j
+    load a
+    alen
+    push_int 1
+    sub
+    lt
+    jz inner_done
+    load a
+    load j
+    aload
+    load a
+    load j
+    push_int 1
+    add
+    aload
+    gt
+    jz no_swap
+    load a
+    load j
+    aload
+    store tmp
+    load a
+    load j
+    load a
+    load j
+    push_int 1
+    add
+    aload
+    astore
+    load a
+    load j
+    push_int 1
+    add
+    load tmp
+    astore
+no_swap:
+    load j
+    push_int 1
+    add
+    store j
+    jmp inner
+inner_done:
+    load i
+    push_int 1
+    add
+    store i
+    jmp outer
+sorted:
+    load a
+    println
+
+    push_int 2
+    newarr
+    store m
+    load m
+    push_int 0
+    load a
+    astore
+    load m
+    push_int 1
+    push_str "строка внутри"
+    astore
+    load m
+    println
+
+    load m
+    push_int 0
+    aload
+    push_int 4
+    aload
+    println
+    halt
+.end
