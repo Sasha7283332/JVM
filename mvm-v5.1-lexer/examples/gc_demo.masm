@@ -1,0 +1,48 @@
+.entry main
+
+.func garbage(n)
+    .local i s
+    push_int 0
+    store i
+loop:
+    load i
+    load n
+    lt
+    jz done
+    push_str "мусор номер "
+    load i
+    add
+    store s
+    load i
+    push_int 1
+    add
+    store i
+    jmp loop
+done:
+    push_nil
+    ret
+.end
+
+.func main()
+    .local keep
+    push_int 3
+    newarr
+    store keep
+
+    load keep
+    push_int 0
+    push_str "это переживёт сборку"
+    astore
+
+    push_int 2000
+    call garbage
+    pop
+
+    gc
+
+    load keep
+    push_int 0
+    aload
+    println
+    halt
+.end

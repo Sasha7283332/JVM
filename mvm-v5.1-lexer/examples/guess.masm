@@ -1,0 +1,31 @@
+.entry main
+
+.func main()
+    .local secret guess
+    push_int 42
+    store secret
+loop:
+    push_str "введите число: "
+    print
+    read_int
+    store guess
+    load guess
+    load secret
+    lt
+    jz not_less
+    push_str "мало"
+    println
+    jmp loop
+not_less:
+    load guess
+    load secret
+    gt
+    jz found
+    push_str "много"
+    println
+    jmp loop
+found:
+    push_str "угадано!"
+    println
+    halt
+.end
