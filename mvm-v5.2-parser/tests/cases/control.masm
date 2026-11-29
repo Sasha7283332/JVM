@@ -1,0 +1,41 @@
+.entry main
+
+.func main()
+    .local i acc
+    push_int 1
+    store i
+    push_int 0
+    store acc
+loop:
+    load i
+    push_int 10
+    le
+    jz done
+    load i
+    push_int 2
+    mod
+    jnz skip
+    load acc
+    load i
+    add
+    store acc
+skip:
+    load i
+    push_int 1
+    add
+    store i
+    jmp loop
+done:
+    load acc
+    println
+    push_int 0
+    jz zero_is_false
+    push_str "ноль истинен"
+    println
+    jmp end
+zero_is_false:
+    push_str "ноль ложен"
+    println
+end:
+    halt
+.end

@@ -1,0 +1,55 @@
+.entry main
+
+.func main()
+    push_int 2
+    push_int 3
+    add
+    println
+    push_int 10
+    push_int 4
+    sub
+    println
+    push_int 6
+    push_int 7
+    mul
+    println
+    push_int 20
+    push_int 6
+    div
+    println
+    push_int 20
+    push_int 6
+    mod
+    println
+    push_int 5
+    neg
+    println
+    push_long 9000000000
+    push_long 1
+    add
+    println
+    push_int 1
+    push_int 2
+    lt
+    println
+    push_int 1
+    push_int 2
+    gt
+    println
+    push_int 2
+    push_int 2
+    ge
+    println
+    push_int 7
+    push_int 7
+    eq
+    println
+    push_int 7
+    push_int 8
+    ne
+    println
+    push_false
+    not
+    println
+    halt
+.end

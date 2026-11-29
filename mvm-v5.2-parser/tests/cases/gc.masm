@@ -1,0 +1,49 @@
+.entry main
+
+.func main()
+    .local keep i
+    push_int 2
+    newarr
+    store keep
+    load keep
+    push_int 0
+    push_str "жив"
+    astore
+    load keep
+    push_int 1
+    push_int 100
+    newarr
+    astore
+
+    push_int 0
+    store i
+loop:
+    load i
+    push_int 500
+    lt
+    jz done
+    push_str "мусор "
+    load i
+    add
+    pop
+    push_int 10
+    newarr
+    pop
+    load i
+    push_int 1
+    add
+    store i
+    jmp loop
+done:
+    gc
+    load keep
+    push_int 0
+    aload
+    println
+    load keep
+    push_int 1
+    aload
+    alen
+    println
+    halt
+.end

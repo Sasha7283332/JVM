@@ -1,0 +1,28 @@
+.entry main
+
+.func main()
+    .local s
+    push_str "мир"
+    store s
+    push_str "привет, "
+    load s
+    add
+    println
+    push_int 2026
+    to_str
+    push_str " год"
+    add
+    println
+    load s
+    alen
+    println
+    push_str "мир"
+    load s
+    eq
+    println
+    push_str "abc"
+    load s
+    eq
+    println
+    halt
+.end
